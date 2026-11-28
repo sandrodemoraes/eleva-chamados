@@ -84,7 +84,7 @@ async function avisar(chamado: Chamado, total: number) {
   const opcoes: NotificationOptions = {
     body: total > 1 ? `${corpo}\n${total} chamados aguardando técnico` : corpo,
     tag: `chamado-${chamado.id}`,
-    icon: "/icons/192",
+    icon: "/icons/icon-192.png",
   };
   const reg = await registrarSW();
   if (reg) {

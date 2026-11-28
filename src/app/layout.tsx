@@ -47,7 +47,7 @@ export default function RootLayout({
           href="/manifest.webmanifest"
           crossOrigin="use-credentials"
         />
-        <link rel="apple-touch-icon" href="/icons/180" />
+        <link rel="apple-touch-icon" href="/icons/icon-180.png" />
       </head>
       <body className={`${syne.variable} ${figtree.variable} antialiased`}>
         {children}

@@ -1,4 +1,4 @@
-const CACHE = "eleva-v3";
+const CACHE = "eleva-v4";
 const SHELL = "/";
 
 self.addEventListener("install", (event) => {
@@ -80,8 +80,8 @@ self.addEventListener("push", (event) => {
     self.registration.showNotification(title, {
       body: data.body || "",
       tag: data.tag || undefined,
-      icon: "/icons/192",
-      badge: "/icons/96",
+      icon: "/icons/icon-192.png",
+      badge: "/icons/icon-96.png",
       data: { url: data.url || "/?aba=abertos" },
     }),
   );
