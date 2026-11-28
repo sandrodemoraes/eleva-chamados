@@ -1,4 +1,4 @@
-const CACHE = "eleva-v4";
+const CACHE = "eleva-v5";
 const SHELL = "/";
 
 self.addEventListener("install", (event) => {
