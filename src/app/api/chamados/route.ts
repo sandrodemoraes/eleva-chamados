@@ -21,7 +21,7 @@ function asUrgencia(value: unknown): Urgencia {
 }
 
 const LIST_COLUMNS = `
-  id, cliente, quem_chamou, telefone, endereco, servico, defeito, urgencia,
+  id, cliente, quem_chamou, telefone, endereco, servico, defeito, descricao_servico, urgencia,
   descricao, transcricao, funcionarios, horario, inicio, termino, marcado,
   valor_minimo, horas_extra, valores_hora, deslocamento, deslocamento_km, deslocamento_valor,
   status, assumido_por, assumido_em, criado_por, criado_por_nome, criado_em,
@@ -104,6 +104,7 @@ export async function POST(request: Request) {
   const endereco = asString(body.endereco, 200);
   const servico = asString(body.servico, 80);
   const defeito = asString(body.defeito, 2000);
+  const descricao_servico = asString(body.descricao_servico, 4000);
   const urgencia = asUrgencia(body.urgencia);
   const aberto = body.aberto === true;
   const funcionarios = aberto ? "" : asString(body.funcionarios, 300);
@@ -125,7 +126,7 @@ export async function POST(request: Request) {
     }
   }
 
-  if (!descricao && !transcricao && !cliente && !defeito && !audio_base64) {
+  if (!descricao && !transcricao && !cliente && !defeito && !descricao_servico && !audio_base64) {
     return Response.json(
       { error: "Informe áudio, cliente ou descrição" },
       { status: 400 },
@@ -141,8 +142,8 @@ export async function POST(request: Request) {
   const inserted = await sql(
     `insert into chamados (
       id, cliente, quem_chamou, telefone, endereco, servico, urgencia, descricao, transcricao,
-      audio_base64, funcionarios, horario, marcado, status, criado_por, criado_por_nome, defeito, inicio, termino
-    ) values ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$16,$14,$15,$17,$18,$19)
+      audio_base64, funcionarios, horario, marcado, status, criado_por, criado_por_nome, defeito, inicio, termino, descricao_servico
+    ) values ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$16,$14,$15,$17,$18,$19,$20)
     on conflict (id) do nothing
     returning id`,
     [
@@ -165,6 +166,7 @@ export async function POST(request: Request) {
       defeito,
       inicio,
       termino,
+      descricao_servico,
     ],
   );
 

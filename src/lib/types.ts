@@ -24,6 +24,7 @@ export type Chamado = {
   endereco: string;
   servico: string;
   defeito: string;
+  descricao_servico: string;
   urgencia: Urgencia;
   descricao: string;
   transcricao: string;
@@ -64,6 +65,7 @@ export type ChamadoInput = {
   endereco: string;
   servico: string;
   defeito: string;
+  descricao_servico: string;
   urgencia: Urgencia;
   descricao: string;
   transcricao: string;
@@ -85,6 +87,7 @@ export type ChamadoEdit = {
   endereco?: string;
   servico?: string;
   defeito?: string;
+  descricao_servico?: string;
   urgencia?: Urgencia;
   descricao?: string;
   transcricao?: string;

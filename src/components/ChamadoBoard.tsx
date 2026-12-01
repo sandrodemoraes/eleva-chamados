@@ -51,6 +51,7 @@ type EditState = {
   endereco: string;
   servico: string;
   defeito: string;
+  descricao_servico: string;
   urgencia: Urgencia;
   descricao: string;
   funcionarios: string;
@@ -68,6 +69,7 @@ function toEdit(c: Chamado): EditState {
     endereco: c.endereco || "",
     servico: c.servico || "Outro",
     defeito: c.defeito || "",
+    descricao_servico: c.descricao_servico || "",
     urgencia: c.urgencia || "normal",
     descricao: c.descricao || "",
     funcionarios: c.funcionarios || "",
@@ -374,6 +376,16 @@ export function ChamadoBoard({
                       }
                     />
                   </label>
+                  <label className="field">
+                    <span>Descrição do serviço</span>
+                    <textarea
+                      rows={3}
+                      value={draft.descricao_servico}
+                      onChange={(e) =>
+                        setDraft({ ...draft, descricao_servico: e.target.value })
+                      }
+                    />
+                  </label>
                   <div className="grid-2">
                     <label className="field">
                       <span>Telefone</span>
@@ -519,6 +531,12 @@ export function ChamadoBoard({
                           <li key={i}>{d}</li>
                         ))}
                       </ul>
+                    </div>
+                  )}
+                  {c.descricao_servico?.trim() && (
+                    <div className="descricao-servico">
+                      <p className="defeitos-titulo">Descrição do serviço</p>
+                      <p>{c.descricao_servico}</p>
                     </div>
                   )}
                   {(c.tem_audio || c.audio_base64) && <AudioSob chamadoId={c.id} />}

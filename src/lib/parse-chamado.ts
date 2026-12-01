@@ -225,6 +225,7 @@ export function parseChamadoFromSpeech(transcricao: string): ChamadoInput {
   return {
     cliente: cliente.slice(0, 120),
     defeito: defeito.slice(0, 2000),
+    descricao_servico: "",
     quem_chamou: quem_chamou.slice(0, 120),
     telefone: telefone.slice(0, 40),
     endereco: endereco.slice(0, 200),
@@ -334,6 +335,7 @@ export function textoParaNota(c: {
   endereco: string;
   servico: string;
   defeito?: string;
+  descricao_servico?: string;
   urgencia: string;
   descricao: string;
   funcionarios?: string;
@@ -369,6 +371,7 @@ export function textoParaNota(c: {
     defeitos.length
       ? `Defeito informado pelo cliente:\n${defeitos.map((d) => `- ${d}`).join("\n")}`
       : "Defeito informado pelo cliente: —",
+    `Descrição do serviço: ${c.descricao_servico?.trim() ? `\n${c.descricao_servico.trim()}` : "—"}`,
     `Funcionários: ${c.funcionarios || "—"}`,
     `Horário marcado: ${formatHorarioLabel(c.horario || "")}`,
     c.produtos?.trim()

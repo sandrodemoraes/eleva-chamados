@@ -26,6 +26,7 @@ const empty: ChamadoInput = {
   endereco: "",
   servico: "Outro",
   defeito: "",
+  descricao_servico: "",
   urgencia: "normal",
   descricao: "",
   transcricao: "",
@@ -213,7 +214,7 @@ export function ChamadoComposer({ onCreated, modo = "campo", autor = "" }: Props
   }
 
   const canSend =
-    Boolean(form.descricao || form.cliente || form.defeito || form.audio_base64);
+    Boolean(form.descricao || form.cliente || form.defeito || form.descricao_servico || form.audio_base64);
 
   return (
     <section className="composer">
@@ -273,6 +274,16 @@ export function ChamadoComposer({ onCreated, modo = "campo", autor = "" }: Props
           value={form.defeito}
           onChange={(e) => update("defeito", e.target.value)}
           placeholder={"Um defeito por linha, ex.:\nCâmera da garagem sem imagem\nAlarme disparando sozinho"}
+        />
+      </label>
+
+      <label className="field">
+        <span>Descrição do serviço</span>
+        <textarea
+          rows={3}
+          value={form.descricao_servico}
+          onChange={(e) => update("descricao_servico", e.target.value)}
+          placeholder={"O que foi feito no atendimento, ex.:\nTroca do conector BNC da câmera da garagem\nAjuste do sensor da sala"}
         />
       </label>
 
