@@ -248,7 +248,7 @@ export function ChamadoComposer({ onCreated, modo = "campo", autor = "" }: Props
 
       <div className="grid-2">
         <label className="field">
-          <span>Cliente</span>
+          <span>Cliente (nome + sobrenome)</span>
           <input
             value={form.cliente}
             onChange={(e) => update("cliente", e.target.value)}
